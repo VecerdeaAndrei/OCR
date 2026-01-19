@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OCR Buletin România</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>OCR pentru buletin românesc</h1>
+        <p>Încarcă o poză clară și primești textul extras.</p>
+      </header>
+
+      <section class="card">
+        <form action="/ocr" method="post" enctype="multipart/form-data">
+          <label class="file-input">
+            <span>Selectează imaginea</span>
+            <input type="file" name="document" accept="image/*" required />
+          </label>
+
+          <label class="select-input">
+            Limbă OCR:
+            <select name="language">
+              <option value="ron" selected>Română</option>
+              <option value="eng">English</option>
+            </select>
+          </label>
+
+          <button type="submit">Procesează</button>
+        </form>
+      </section>
+
+      {% if text %}
+      <section class="card result">
+        <h2>Rezultat OCR</h2>
+        {% if filename %}
+        <p class="filename">Fișier: {{ filename }}</p>
+        {% endif %}
+        <textarea readonly rows="14">{{ text }}</textarea>
+      </section>
+      {% endif %}
+    </main>
+  </body>
+</html>
